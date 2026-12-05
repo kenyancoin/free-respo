@@ -1,0 +1,73 @@
+name: Build CoinVault APK
+on: [workflow_dispatch, push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Web Files & Capacitor Android
+        run: |
+          mkdir -p www/assets
+          if [ ! -f www/index.html ] && [ -f app.html ]; then cp app.html www/index.html; fi
+          if [ -d assets ]; then cp -r assets/* www/assets/; fi
+          npm install
+          npx cap add android
+
+      - name: Inject 20-SMS Plugin, Permissions & Custom App Icon
+        run: |
+          mkdir -p android/app/src/main/java/com/cointech/coinvault
+          cp CoinVaultSmsPlugin.java android/app/src/main/java/com/cointech/coinvault/CoinVaultSmsPlugin.java
+
+          cat << 'EOF' > android/app/src/main/java/com/cointech/coinvault/MainActivity.java
+          package com.cointech.coinvault;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(CoinVaultSmsPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          EOF
+
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perms = "    <uses-permission android:name=\"android.permission.SEND_SMS\"/>\n    <uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>\n"
+          if "SEND_SMS" not in s:
+              s = s.replace("<application", perms + "    <application", 1)
+              open(p, "w").write(s)
+          '
+
+          if [ -f assets/logo-512.png ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp assets/logo-512.png "$dir/ic_launcher.png"
+              cp assets/logo-512.png "$dir/ic_launcher_round.png"
+            done
+          fi
+
+          npx cap sync android
+
+      - name: Compile CoinVault APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CoinVault-v1.0.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
