@@ -14,7 +14,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
 
-    /* CUSTOM LOADING SPLASH SCREEN */
+    /* CUSTOM LOADING SPLASH */
     #splash {
       position: fixed; inset: 0; z-index: 9999; background: radial-gradient(circle at top, #123640, #050f13);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -23,25 +23,26 @@
     #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo { animation: pulseLogo 1.6s infinite ease-in-out; }
     @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    .loader-bar {
-      width: 220px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px;
-      overflow: hidden; margin: 18px 0 12px;
-    }
-    .loader-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #f59e0b);
-      animation: loadFill 1.8s forwards ease-out;
-    }
+    .loader-bar { width: 220px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 18px 0 12px; }
+    .loader-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #f59e0b); animation: loadFill 1.8s forwards ease-out; }
     @keyframes loadFill { to { width: 100%; } }
 
-    /* HEADER & NAV */
+    /* CHAMA REGISTRATION ONBOARDING MODAL */
+    #regModal {
+      position: fixed; inset: 0; z-index: 900; background: rgba(4,12,16,0.96);
+      overflow-y: auto; padding: 20px 14px; display: none;
+    }
+    #regModal.open { display: block; }
+    .reg-card {
+      max-width: 700px; margin: 10px auto 40px; background: var(--surface);
+      border: 1px solid rgba(16,185,129,0.4); border-radius: 20px; padding: 22px;
+    }
+
     header {
       background: #0a1b22; border-bottom: 1px solid var(--border); padding: 12px 16px;
       position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .badge {
-      padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;
-      background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4);
-    }
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .badge-gold { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.45); }
     .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: rgba(239,68,68,0.45); }
 
@@ -49,9 +50,8 @@
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
     .stat-card small { color: var(--muted); font-size: 0.76rem; display: block; }
-    .stat-card strong { font-size: 1.3rem; color: var(--emerald); }
+    .stat-card strong { font-size: 1.25rem; color: var(--emerald); }
 
-    /* DECORATED BUTTONS */
     .btn {
       border: none; border-radius: 10px; padding: 10px 15px; font-weight: 700; font-size: 0.86rem;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;
@@ -63,47 +63,33 @@
     .btn-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
 
-    /* TABS */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       background: #09181f; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
     }
-    .nav-btn {
-      background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; cursor: pointer;
-    }
+    .nav-btn { background: none; border: none; color: var(--muted); font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; cursor: pointer; }
     .nav-btn.active { color: var(--emerald); }
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* CARDS & FORMS */
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-    .panel h2, .panel h3 { font-size: 1.08rem; margin-bottom: 12px; color: #fff; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .panel h2, .panel h3 { font-size: 1.06rem; margin-bottom: 12px; color: #fff; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
     label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border);
-      background: #071318; color: #fff; font-size: 0.9rem;
-    }
-    textarea { min-height: 90px; resize: vertical; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border); background: #071318; color: #fff; font-size: 0.9rem; }
+    textarea { min-height: 88px; resize: vertical; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 680px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 720px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
 
-    .batch-box {
-      background: #0a1c24; border: 1px solid rgba(245,158,11,0.35);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
+    .batch-box { background: #0a1c24; border: 1px solid rgba(245,158,11,0.35); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .lock-overlay {
-      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45);
-      border-radius: 14px; padding: 16px; margin-bottom: 16px;
-    }
+    .lock-overlay { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
     @media print {
-      header, .bottom-nav, .no-print { display: none !important; }
+      header, .bottom-nav, .no-print, #regModal { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
       .panel, .stat-card { border: 1px solid #ccc; background: #fff; color: #000; }
     }
@@ -111,14 +97,10 @@
 </head>
 <body>
 
-  <!-- CUSTOM LOADING SPLASH PAGE -->
+  <!-- CUSTOM LOADING SPLASH -->
   <div id="splash">
     <svg class="splash-logo" width="96" height="96" viewBox="0 0 64 64" fill="none">
-      <defs>
-        <linearGradient id="spGrad" x1="0" y1="0" x2="64" y2="64">
-          <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#f59e0b"/>
-        </linearGradient>
-      </defs>
+      <defs><linearGradient id="spGrad" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
       <path d="M32 4L56 14V31C56 46 45.5 56.5 32 60C18.5 56.5 8 46 8 31V14L32 4Z" fill="#0d2930" stroke="url(#spGrad)" stroke-width="4"/>
       <circle cx="32" cy="32" r="13" fill="url(#spGrad)"/>
       <path d="M36 27C34.8 25.8 33 25.3 31 25.7C28.3 26.2 26.5 28.8 26.5 32C26.5 35.2 28.3 37.8 31 38.3C33 38.7 34.8 38.2 36 37" stroke="#071318" stroke-width="3.2" stroke-linecap="round"/>
@@ -126,6 +108,43 @@
     <h1 style="margin-top:14px;font-size:1.9rem;letter-spacing:1px;">CoinVault</h1>
     <div class="loader-bar"><div class="loader-fill"></div></div>
     <p style="color:#fbbf24;font-weight:700;letter-spacing:1.2px;font-size:0.92rem;">Powered by Coin Tech</p>
+  </div>
+
+  <!-- CHAMA REGISTRATION MODAL -->
+  <div id="regModal">
+    <div class="reg-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <span class="badge badge-gold">Chama Registration • 1st Month FREE</span>
+          <h2 style="margin-top:6px;">Register Your Chama on CoinVault</h2>
+        </div>
+        <button id="closeRegBtn" class="btn btn-dark btn-sm" style="display:none;" onclick="closeRegModal()">✕ Close</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
+        Set up your Chama's official profile, contribution rules (any amount or flexible), and leadership contacts.
+      </p>
+
+      <div class="form-grid">
+        <div><label>Chama Official Name *</label><input id="rName" placeholder="e.g. Uwezo Investment Chama" /></div>
+        <div><label>Chama Type</label><select id="rType"><option>Savings &amp; Table Banking</option><option>Merry-Go-Round</option><option>Welfare / Family Group</option><option>Investment / Sacco Club</option></select></div>
+        <div><label>Govt Reg / Cert No. (Optional)</label><input id="rCert" placeholder="e.g. CH/2026/4412" /></div>
+        <div><label>County / Town</label><input id="rLocation" placeholder="e.g. Nairobi / Kisii / Nakuru" /></div>
+        <div><label>Meeting Schedule</label><select id="rSchedule"><option>Weekly (Monday)</option><option>Weekly (Tuesday)</option><option>Weekly (Wednesday)</option><option>Weekly (Thursday)</option><option>Weekly (Friday)</option><option>Weekly (Saturday)</option><option>Weekly (Sunday)</option><option>Bi-Weekly</option><option>Monthly</option><option>Flexible / Any Time</option></select></div>
+        <div><label>Contribution Mode</label><select id="rMode" onchange="toggleContribBox()"><option value="fixed">Fixed Target Per Member</option><option value="variable">Variable / Any Amount Per Member</option></select></div>
+        <div id="rContribWrap"><label>Target Contribution (KES)</label><input id="rContrib" type="number" placeholder="e.g. 500 or 2000" /></div>
+        <div><label>Default Late Fine (KES)</label><input id="rFine" type="number" placeholder="0 if none" value="0" /></div>
+        <div><label>Chama Paybill / Till / Pochi</label><input id="rPaybill" placeholder="e.g. Paybill 522522 Acc 12345" /></div>
+        <div><label>Chairperson Name &amp; Phone</label><input id="rChair" placeholder="Grace Moraa - 0711..." /></div>
+        <div><label>Treasurer Name &amp; Phone *</label><input id="rTreas" placeholder="Mary Wanjiku - 0722..." /></div>
+        <div><label>Secretary Name &amp; Phone</label><input id="rSec" placeholder="Peter Otieno - 0733..." /></div>
+        <div><label>Referred By (Chama / Member Name)</label><input id="rReferredBy" placeholder="Optional (for Referral Promo)" /></div>
+      </div>
+
+      <div class="row-actions" style="margin-top:16px;">
+        <button class="btn btn-green" onclick="completeRegistration(false)">✅ Save &amp; Open CoinVault</button>
+        <button class="btn btn-gold" onclick="completeRegistration(true)">📲 Save &amp; Register via WhatsApp (Coin Tech)</button>
+      </div>
+    </div>
   </div>
 
   <!-- HEADER -->
@@ -137,23 +156,22 @@
       </svg>
       <div>
         <strong id="hdrChamaName">CoinVault Chama</strong>
-        <div style="font-size:0.7rem;color:var(--gold);">Powered by Coin Tech</div>
+        <div id="hdrSub" style="font-size:0.7rem;color:var(--gold);">Powered by Coin Tech</div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;">
+    <div style="display:flex;align-items:center;gap:6px;">
       <span id="licenseBadge" class="badge">Free Month</span>
-      <a href="index.html" class="btn btn-dark btn-sm no-print">Website</a>
+      <button class="btn btn-dark btn-sm no-print" onclick="openRegModal()">Chama Profile</button>
     </div>
   </header>
 
   <div class="container">
     <div id="expiredBanner" class="lock-overlay" style="display:none;">
       <strong style="color:#fca5a5;">⚠️ Your Free 1st Month Has Ended!</strong>
-      <p style="font-size:0.86rem;margin:6px 0 10px;">Pay <strong>KES 400</strong> via M-Pesa to <strong>0745453169</strong> (or claim your <strong>One-Time Referral Free Month</strong>) in the <strong>License</strong> tab to continue saving new meetings &amp; sending 20-SMS batches.</p>
+      <p style="font-size:0.86rem;margin:6px 0 10px;">Pay <strong>KES 400</strong> via M-Pesa to <strong>0745453169</strong> (or claim your <strong>One-Time Referral Free Month</strong>) in the <strong>License</strong> tab.</p>
       <button class="btn btn-gold btn-sm" onclick="switchTab('license')">Unlock Now →</button>
     </div>
 
-    <!-- TOP STATS -->
     <div class="stats-grid">
       <div class="stat-card"><small>Total Chama Pot</small><strong id="statPot">KES 0</strong></div>
       <div class="stat-card"><small>Members</small><strong id="statMembers">0</strong></div>
@@ -161,28 +179,28 @@
       <div class="stat-card"><small>Active Loans</small><strong id="statLoans" style="color:var(--gold);">KES 0</strong></div>
     </div>
 
-    <!-- TAB 1: TUESDAY MEETING & M-PESA MATCHER -->
+    <!-- TAB 1: MEETING & M-PESA MATCHER -->
     <div id="tab-meeting" class="tab-pane active">
       <div class="panel">
         <h3>⚡ M-Pesa SMS Auto-Matcher (Paste Confirmation Messages)</h3>
-        <textarea id="mpesaInput" placeholder="Paste one or many M-Pesa SMS messages here (e.g. UA54KL9P2 Confirmed. You have received Ksh1,000.00 from MARY WANJIKU 0712345678...)"></textarea>
+        <textarea id="mpesaInput" placeholder="Paste M-Pesa SMS confirmations here (e.g. UA54KL9P2 Confirmed. You have received Ksh500.00 from MARY WANJIKU 0712345678...)"></textarea>
         <div class="row-actions">
-          <button class="btn btn-gold" onclick="autoMatchMpesa()">🔍 Auto-Match M-Pesa Payments</button>
-          <button class="btn btn-dark" onclick="markAllPaid(true)">✅ Mark All Paid</button>
-          <button class="btn btn-dark" onclick="markAllPaid(false)">↺ Clear Ticks</button>
+          <button class="btn btn-gold" onclick="autoMatchMpesa()">🔍 Auto-Match M-Pesa</button>
+          <button class="btn btn-dark" onclick="markAllPaid(true)">✅ Fill Default Amount</button>
+          <button class="btn btn-dark" onclick="markAllPaid(false)">↺ Clear</button>
         </div>
         <div id="matchLog" style="margin-top:8px;font-size:0.82rem;color:#6ee7b7;"></div>
       </div>
 
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <h3>📅 Meeting #<span id="nextMeetingNo">1</span> Register (Contribution: KES <span id="contribLabel">1000</span>)</h3>
-          <button class="btn btn-green" onclick="saveMeeting()">💾 Save Meeting &amp; Update Totals</button>
+          <h3>📅 <span id="schedLabel">Meeting</span> #<span id="nextMeetingNo">1</span> (<span id="contribLabel">Flexible</span>)</h3>
+          <button class="btn btn-green" onclick="saveMeeting()">💾 Save Meeting &amp; Totals</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>#</th><th>Member</th><th>Paid Today</th><th>Fine (KES)</th><th>M-Pesa Code</th><th>Cumul. Savings</th><th>Perf %</th></tr>
+              <tr><th>#</th><th>Member</th><th>Paid?</th><th>Amount Paid (KES)</th><th>Fine (KES)</th><th>M-Pesa Code</th><th>Cumul. Saved (Perf)</th></tr>
             </thead>
             <tbody id="meetingTbody"></tbody>
           </table>
@@ -190,46 +208,31 @@
       </div>
     </div>
 
-    <!-- TAB 2: 20-BATCH SMS & WHATSAPP SENDER -->
+    <!-- TAB 2: 20-BATCH SMS -->
     <div id="tab-sms" class="tab-pane">
       <div class="panel">
         <h3>📲 20-SMS Batch Queue (Chama SIM Mode)</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
-          Messages are strictly split into <strong>batches of 20</strong> and kept under 160 characters to protect your Chama SIM &amp; Android limits.
+          Automatically splits into <strong>batches of 20</strong> and stays under 160 characters per SMS.
         </p>
         <div class="form-grid" style="margin-bottom:12px;">
-          <div>
-            <label>Select Chama SIM Slot (Android APK)</label>
-            <select id="simSlot">
-              <option value="0">SIM 1 (Default)</option>
-              <option value="1">SIM 2</option>
-            </select>
-          </div>
-          <div>
-            <label>Quick Group Update</label>
-            <button class="btn btn-green" style="width:100%;" onclick="copyWhatsAppGroupReport()">📋 Copy Full WhatsApp Group Report</button>
-          </div>
+          <div><label>Select Chama SIM Slot (Android APK)</label><select id="simSlot"><option value="0">SIM 1 (Default)</option><option value="1">SIM 2</option></select></div>
+          <div><label>Group Broadcast</label><button class="btn btn-green" style="width:100%;" onclick="copyWhatsAppGroupReport()">📋 Copy Full WhatsApp Report</button></div>
         </div>
         <div id="batchesContainer"></div>
       </div>
     </div>
 
-    <!-- TAB 3: MEMBERS, KYC VAULT & CSV IMPORT/EXPORT -->
+    <!-- TAB 3: MEMBERS, KYC & CSV -->
     <div id="tab-members" class="tab-pane">
       <div class="panel">
-        <h3>📂 CSV Upload &amp; Download (Migrate or Backup)</h3>
+        <h3>📂 CSV Upload &amp; Download</h3>
         <div class="row-actions">
           <button class="btn btn-green" onclick="downloadCSV()">⬇️ Download Full CSV</button>
-          <button class="btn btn-dark" onclick="downloadSampleCSV()">📄 Sample CSV Template</button>
-          <label class="btn btn-gold" style="margin:0;">
-            ⬆️ Upload CSV File
-            <input type="file" accept=".csv" style="display:none;" onchange="uploadCSV(event)" />
-          </label>
+          <button class="btn btn-dark" onclick="downloadSampleCSV()">📄 Sample CSV</button>
+          <label class="btn btn-gold" style="margin:0;">⬆️ Upload CSV<input type="file" accept=".csv" style="display:none;" onchange="uploadCSV(event)" /></label>
           <button class="btn btn-dark" onclick="exportJSON()">💾 Backup JSON</button>
-          <label class="btn btn-dark" style="margin:0;">
-            ♻️ Restore JSON
-            <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
-          </label>
+          <label class="btn btn-dark" style="margin:0;">♻️ Restore JSON<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" /></label>
         </div>
       </div>
 
@@ -267,19 +270,15 @@
       </div>
     </div>
 
-    <!-- TAB 4: LOANS, GAWIO & MERRY-GO-ROUND -->
+    <!-- TAB 4: LOANS, GAWIO & ROTATOR -->
     <div id="tab-loans" class="tab-pane">
       <div class="panel">
-        <h3>🔄 Merry-Go-Round &amp; Chama Settings</h3>
-        <div class="form-grid">
-          <div><label>Chama Name</label><input id="setChamaName" /></div>
-          <div><label>Weekly Contribution (KES)</label><input id="setContrib" type="number" /></div>
-          <div><label>Default Late Fine (KES)</label><input id="setFine" type="number" /></div>
+        <h3>🔄 Merry-Go-Round &amp; Chama Profile</h3>
+        <div class="form-grid" style="align-items:end;">
           <div><label>Next Payout Recipient</label><select id="setNextTurn"></select></div>
-        </div>
-        <div class="row-actions">
-          <button class="btn btn-green" onclick="saveSettings()">Save Settings</button>
-          <button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save PDF Statement</button>
+          <div><button class="btn btn-green" onclick="saveTurn()">Save Payout Turn</button></div>
+          <div><button class="btn btn-gold" onclick="openRegModal()">📝 Edit Chama Registration</button></div>
+          <div><button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save PDF Statement</button></div>
         </div>
       </div>
 
@@ -288,7 +287,7 @@
         <div class="form-grid">
           <div><label>Select Member</label><select id="loanMember"></select></div>
           <div><label>Amount (KES)</label><input id="loanAmt" type="number" placeholder="5000" /></div>
-          <div><label>Interest % (for new loan)</label><input id="loanInt" type="number" value="10" /></div>
+          <div><label>Interest %</label><input id="loanInt" type="number" value="10" /></div>
         </div>
         <div class="row-actions">
           <button class="btn btn-gold" onclick="processLoan(true)">➕ Issue Loan (+Interest)</button>
@@ -299,40 +298,37 @@
       <div class="panel">
         <h3>🎉 Year-End Dividend (Gawio) Calculator</h3>
         <div class="form-grid" style="align-items:end;">
-          <div><label>Total Profit / Interest to Share (KES)</label><input id="gawioProfit" type="number" value="50000" /></div>
+          <div><label>Total Profit / Interest to Share (KES)</label><input id="gawioProfit" type="number" placeholder="e.g. 50000" /></div>
           <div><button class="btn btn-gold" onclick="calcGawio()">Calculate Member Gawio</button></div>
         </div>
         <div id="gawioResult" style="margin-top:12px;font-size:0.85rem;"></div>
       </div>
     </div>
 
-    <!-- TAB 5: LICENSE, ONE-TIME REFERRAL PROMO & SUPPORT -->
+    <!-- TAB 5: LICENSE & ONE-TIME REFERRAL PROMO -->
     <div id="tab-license" class="tab-pane">
       <div class="panel">
         <h3>🔐 CoinVault License (1st Month Free → KES 400/Month)</h3>
         <p id="licenseStatusText" style="margin-bottom:12px;color:#cbd5e1;"></p>
         <div class="form-grid" style="align-items:end;">
-          <div>
-            <label>Enter Monthly Unlock Code (after paying KES 400 to M-Pesa 0745453169)</label>
-            <input id="unlockInput" placeholder="e.g. CV-XXXX-XXXX" />
-          </div>
+          <div><label>Monthly Unlock Code (M-Pesa KES 400 to 0745453169)</label><input id="unlockInput" placeholder="CV-XXXXXX" /></div>
           <div><button class="btn btn-green" onclick="applyUnlockKey()">🔓 Activate 30 Days</button></div>
         </div>
         <div class="row-actions">
-          <a href="https://wa.me/254745453169?text=Hello%20Coin%20Tech,%20I%20sent%20KES%20400%20to%200745453169%20for%20CoinVault.%20Please%20send%20my%20unlock%20key." class="btn btn-gold">💬 Request Key on WhatsApp (0745453169)</a>
-          <a href="mailto:enockbogonko43@gmail.com?subject=CoinVault%20License%20Support" class="btn btn-dark">✉️ Email Support</a>
+          <a href="https://wa.me/254745453169?text=Hello%20Coin%20Tech,%20I%20sent%20KES%20400%20to%200745453169%20for%20CoinVault.%20Please%20send%20this%20month's%20key." class="btn btn-gold">💬 Request Key on WhatsApp (0745453169)</a>
+          <a href="mailto:enockbogonko43@gmail.com?subject=CoinVault%20Support" class="btn btn-dark">✉️ Email Support</a>
         </div>
       </div>
 
       <div class="panel" style="border-color:rgba(245,158,11,0.45);">
         <h3>🎁 One-Time Referral Promo (1 Free Month Per Chama)</h3>
         <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
-          When a member or Chairperson refers another member/Chama who joins CoinVault, verify with Coin Tech (<strong>0745453169</strong>) to receive your <strong>One-Time Referral Code</strong> for 30 extra free days. <em>Strictly one time per Chama.</em>
+          Refer a new member or Chama to CoinVault and verify on WhatsApp (<strong>0745453169</strong>) to earn 30 extra FREE days. <em>Strictly one time only per Chama.</em>
         </p>
         <div id="referralArea">
           <div class="form-grid" style="align-items:end;">
-            <div><label>Referred Member / Chama Name</label><input id="refName" placeholder="e.g. Uwezo Women Chama" /></div>
-            <div><label>One-Time Referral Code (from Coin Tech)</label><input id="refCode" placeholder="REF-XXXX" /></div>
+            <div><label>Referred Member / Chama Name</label><input id="refName" placeholder="e.g. Amani Chama" /></div>
+            <div><label>Referral Code (from Coin Tech)</label><input id="refCode" placeholder="REF-XXXXXX" /></div>
             <div><button class="btn btn-gold" onclick="claimReferral()">🎁 Claim Free Month</button></div>
           </div>
         </div>
@@ -341,15 +337,14 @@
       <div class="panel">
         <h3>📞 Support &amp; Policies</h3>
         <p style="font-size:0.88rem;color:#cbd5e1;line-height:1.8;">
-          • <strong>M-Pesa Payment &amp; WhatsApp:</strong> 0745453169<br>
-          • <strong>Support Email:</strong> enockbogonko43@gmail.com<br>
-          • <strong>Policies:</strong> <a href="index.html#policies" style="color:var(--emerald);">View Privacy, KYC, 20-SMS &amp; Promo Policies →</a>
+          • <strong>M-Pesa &amp; WhatsApp:</strong> 0745453169<br>
+          • <strong>Email:</strong> enockbogonko43@gmail.com<br>
+          • <strong>Policies:</strong> <a href="index.html#policies" style="color:var(--emerald);">Privacy, KYC, 20-SMS &amp; Promo Policies →</a>
         </p>
       </div>
     </div>
   </div>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav no-print">
     <button class="nav-btn active" onclick="switchTab('meeting', this)"><span>📅</span>Meeting</button>
     <button class="nav-btn" onclick="switchTab('sms', this)"><span>📲</span>20-SMS</button>
@@ -359,26 +354,21 @@
   </nav>
 
   <script>
-    const KEY = 'coinvault_chama_v1';
+    const KEY = 'coinvault_chama_v2';
     let state = loadState();
-    let meetingDraft = {}; // { memberId: { paid: bool, fine: num, code: str, smsSent: bool } }
+    let meetingDraft = {};
 
     function loadState() {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(KEY) || localStorage.getItem('coinvault_chama_v1');
       if (raw) return JSON.parse(raw);
       const now = Date.now();
       return {
-        chamaName: 'Tumaini Chama',
-        contribAmount: 1000,
-        defaultFine: 100,
-        meetingsHeld: 0,
-        totalPot: 0,
-        nextTurnId: null,
-        installDate: now,
-        paidUntil: now + 30 * 86400000, // 1st Month FREE
-        referralClaimed: false,
-        usedKeys: [],
-        members: []
+        isRegistered: false,
+        chamaName: 'My Chama', chamaType: 'Savings & Table Banking', certNo: '', location: '',
+        schedule: 'Weekly (Tuesday)', contribMode: 'fixed', contribAmount: 500, defaultFine: 0,
+        paybill: '', chair: '', treasurer: '', secretary: '', referredBy: '',
+        meetingsHeld: 0, totalPot: 0, nextTurnId: null,
+        installDate: now, paidUntil: now + 30 * 86400000, referralClaimed: false, usedKeys: [], members: []
       };
     }
     function persist() { localStorage.setItem(KEY, JSON.stringify(state)); renderAll(); }
@@ -391,11 +381,67 @@
     }
     function isLicensed() { return Date.now() <= state.paidUntil; }
 
-    // Splash hide
     window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => document.getElementById('splash').classList.add('hide'), 1900);
+      setTimeout(() => {
+        document.getElementById('splash').classList.add('hide');
+        if (!state.isRegistered) openRegModal(true);
+      }, 1900);
       renderAll();
     });
+
+    // CHAMA REGISTRATION LOGIC
+    function toggleContribBox() {
+      document.getElementById('rContribWrap').style.display = document.getElementById('rMode').value === 'fixed' ? 'block' : 'none';
+    }
+    function openRegModal(firstTime) {
+      document.getElementById('rName').value = state.isRegistered ? state.chamaName : '';
+      document.getElementById('rType').value = state.chamaType || 'Savings & Table Banking';
+      document.getElementById('rCert').value = state.certNo || '';
+      document.getElementById('rLocation').value = state.location || '';
+      document.getElementById('rSchedule').value = state.schedule || 'Weekly (Tuesday)';
+      document.getElementById('rMode').value = state.contribMode || 'fixed';
+      document.getElementById('rContrib').value = state.isRegistered ? state.contribAmount : '';
+      document.getElementById('rFine').value = state.defaultFine || 0;
+      document.getElementById('rPaybill').value = state.paybill || '';
+      document.getElementById('rChair').value = state.chair || '';
+      document.getElementById('rTreas').value = state.treasurer || '';
+      document.getElementById('rSec').value = state.secretary || '';
+      document.getElementById('rReferredBy').value = state.referredBy || '';
+      toggleContribBox();
+      document.getElementById('closeRegBtn').style.display = state.isRegistered && !firstTime ? 'inline-flex' : 'none';
+      document.getElementById('regModal').classList.add('open');
+    }
+    function closeRegModal() { document.getElementById('regModal').classList.remove('open'); }
+    function completeRegistration(sendWhatsApp) {
+      const name = document.getElementById('rName').value.trim();
+      const treas = document.getElementById('rTreas').value.trim();
+      if (!name || !treas) return alert('Please enter Chama Official Name and Treasurer Name & Phone.');
+      const mode = document.getElementById('rMode').value;
+      const amt = Number(document.getElementById('rContrib').value) || 0;
+      if (mode === 'fixed' && amt <= 0) return alert('Enter your Chama contribution amount in KES (or switch to Variable).');
+
+      state.isRegistered = true;
+      state.chamaName = name;
+      state.chamaType = document.getElementById('rType').value;
+      state.certNo = document.getElementById('rCert').value.trim();
+      state.location = document.getElementById('rLocation').value.trim();
+      state.schedule = document.getElementById('rSchedule').value;
+      state.contribMode = mode;
+      state.contribAmount = amt;
+      state.defaultFine = Number(document.getElementById('rFine').value) || 0;
+      state.paybill = document.getElementById('rPaybill').value.trim();
+      state.chair = document.getElementById('rChair').value.trim();
+      state.treasurer = treas;
+      state.secretary = document.getElementById('rSec').value.trim();
+      state.referredBy = document.getElementById('rReferredBy').value.trim();
+      persist();
+      closeRegModal();
+
+      if (sendWhatsApp) {
+        const msg = `*NEW COINVault CHAMA REGISTRATION*\nName: ${state.chamaName}\nType: ${state.chamaType}\nLocation: ${state.location}\nSchedule: ${state.schedule}\nContribution: ${mode === 'fixed' ? 'KES ' + amt : 'Variable'}\nTreasurer: ${state.treasurer}\nChair: ${state.chair}\nReferred By: ${state.referredBy || 'None'}`;
+        window.open(`https://wa.me/254745453169?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+    }
 
     function switchTab(id, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -407,126 +453,108 @@
 
     function renderAll() {
       document.getElementById('hdrChamaName').textContent = state.chamaName;
+      document.getElementById('hdrSub').textContent = `${state.location ? state.location + ' • ' : ''}Powered by Coin Tech`;
       document.getElementById('statPot').textContent = 'KES ' + state.totalPot.toLocaleString();
       document.getElementById('statMembers').textContent = state.members.length;
       document.getElementById('statMeetings').textContent = state.meetingsHeld;
-      const totLoans = state.members.reduce((a, m) => a + (Number(m.loanBalance) || 0), 0);
-      document.getElementById('statLoans').textContent = 'KES ' + totLoans.toLocaleString();
+      document.getElementById('statLoans').textContent = 'KES ' + state.members.reduce((a, m) => a + (Number(m.loanBalance) || 0), 0).toLocaleString();
       document.getElementById('nextMeetingNo').textContent = state.meetingsHeld + 1;
-      document.getElementById('contribLabel').textContent = state.contribAmount;
+      document.getElementById('schedLabel').textContent = state.schedule || 'Meeting';
+      document.getElementById('contribLabel').textContent = state.contribMode === 'fixed' ? `Target: KES ${state.contribAmount}` : 'Variable Amounts';
       document.getElementById('memCountLabel').textContent = state.members.length;
 
-      // License badge
       const daysLeft = Math.ceil((state.paidUntil - Date.now()) / 86400000);
       const badge = document.getElementById('licenseBadge');
       const expBan = document.getElementById('expiredBanner');
       if (daysLeft > 0) {
-        badge.className = 'badge badge-gold';
-        badge.textContent = daysLeft + ' Days Left';
-        expBan.style.display = 'none';
-        document.getElementById('licenseStatusText').innerHTML = `✅ Active! You have <strong>${daysLeft} days</strong> remaining (until ${new Date(state.paidUntil).toDateString()}).`;
+        badge.className = 'badge badge-gold'; badge.textContent = daysLeft + ' Days Left'; expBan.style.display = 'none';
+        document.getElementById('licenseStatusText').innerHTML = `✅ Active! <strong>${daysLeft} days</strong> remaining (until ${new Date(state.paidUntil).toDateString()}).`;
       } else {
-        badge.className = 'badge badge-red';
-        badge.textContent = 'Expired';
-        expBan.style.display = 'block';
-        document.getElementById('licenseStatusText').innerHTML = `❌ Trial/Month expired. Pay <strong>KES 400</strong> to M-Pesa <strong>0745453169</strong> to unlock 30 days.`;
+        badge.className = 'badge badge-red'; badge.textContent = 'Expired'; expBan.style.display = 'block';
+        document.getElementById('licenseStatusText').innerHTML = `❌ Expired. Pay <strong>KES 400</strong> to M-Pesa <strong>0745453169</strong> to unlock 30 days.`;
       }
+      if (state.referralClaimed) document.getElementById('referralArea').innerHTML = `<div class="badge">✓ One-Time Referral Free Month Already Claimed</div>`;
 
-      if (state.referralClaimed) {
-        document.getElementById('referralArea').innerHTML = `<div class="badge">✓ One-Time Referral Free Month Already Claimed for this Chama</div>`;
-      }
-
-      renderMeetingTable();
-      renderMembersTable();
-      renderBatches();
-      renderSelects();
+      renderMeetingTable(); renderMembersTable(); renderBatches(); renderSelects();
     }
 
-    // MEETING REGISTER
     function renderMeetingTable() {
       const tb = document.getElementById('meetingTbody');
-      if (!state.members.length) {
-        tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No members yet. Go to Members tab to add or upload CSV.</td></tr>';
-        return;
-      }
+      if (!state.members.length) { tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No members yet. Go to Members tab to add or upload CSV.</td></tr>'; return; }
       tb.innerHTML = state.members.map((m, idx) => {
-        const d = meetingDraft[m.id] || { paid: false, fine: 0, code: '' };
+        const d = meetingDraft[m.id] || { paid: false, amount: 0, fine: 0, code: '' };
         const perf = state.meetingsHeld ? Math.round((m.meetingsPaid / state.meetingsHeld) * 100) : 100;
         return `<tr>
           <td>${idx + 1}</td>
           <td><strong>${esc(m.name)}</strong><br><small style="color:var(--muted);">${esc(m.phone)}</small></td>
-          <td><input type="checkbox" style="width:20px;height:20px;" ${d.paid ? 'checked' : ''} onchange="setDraft('${m.id}','paid',this.checked)"></td>
-          <td><input type="number" style="width:75px;padding:6px;" value="${d.fine}" onchange="setDraft('${m.id}','fine',Number(this.value)||0)"></td>
-          <td><input type="text" style="width:105px;padding:6px;" placeholder="M-Pesa ID" value="${esc(d.code)}" onchange="setDraft('${m.id}','code',this.value)"></td>
-          <td><strong>KES ${Number(m.totalSaved).toLocaleString()}</strong></td>
-          <td>${perf}%</td>
+          <td><input type="checkbox" style="width:20px;height:20px;" ${d.paid ? 'checked' : ''} onchange="togglePaidRow('${m.id}',this.checked)"></td>
+          <td><input type="number" style="width:90px;padding:6px;" value="${d.amount}" onchange="setDraft('${m.id}','amount',Number(this.value)||0)"></td>
+          <td><input type="number" style="width:70px;padding:6px;" value="${d.fine}" onchange="setDraft('${m.id}','fine',Number(this.value)||0)"></td>
+          <td><input type="text" style="width:100px;padding:6px;" placeholder="M-Pesa" value="${esc(d.code)}" onchange="setDraft('${m.id}','code',this.value)"></td>
+          <td><strong>KES ${Number(m.totalSaved).toLocaleString()}</strong> (${perf}%)</td>
         </tr>`;
       }).join('');
     }
 
-    function setDraft(id, k, v) {
-      if (!meetingDraft[id]) meetingDraft[id] = { paid: false, fine: 0, code: '', smsSent: false };
-      meetingDraft[id][k] = v;
+    function togglePaidRow(id, checked) {
+      const defAmt = state.contribMode === 'fixed' ? state.contribAmount : 0;
+      if (!meetingDraft[id]) meetingDraft[id] = { paid: checked, amount: checked ? defAmt : 0, fine: 0, code: '' };
+      else { meetingDraft[id].paid = checked; meetingDraft[id].amount = checked ? (meetingDraft[id].amount || defAmt) : 0; }
+      renderMeetingTable();
     }
-
+    function setDraft(id, k, v) {
+      if (!meetingDraft[id]) meetingDraft[id] = { paid: v > 0, amount: 0, fine: 0, code: '' };
+      meetingDraft[id][k] = v;
+      if (k === 'amount') meetingDraft[id].paid = v > 0;
+    }
     function markAllPaid(flag) {
-      state.members.forEach(m => {
-        if (!meetingDraft[m.id]) meetingDraft[m.id] = { paid: flag, fine: 0, code: '', smsSent: false };
-        else meetingDraft[m.id].paid = flag;
-      });
+      const defAmt = state.contribMode === 'fixed' ? state.contribAmount : 0;
+      state.members.forEach(m => { meetingDraft[m.id] = { paid: flag, amount: flag ? defAmt : 0, fine: 0, code: '' }; });
       renderMeetingTable();
     }
 
-    // SMART M-PESA SMS AUTO-MATCHER
     function autoMatchMpesa() {
       const txt = document.getElementById('mpesaInput').value.trim();
-      if (!txt) return alert('Paste M-Pesa confirmation SMS messages first.');
-      const lines = txt.split(/\n+/).filter(Boolean);
+      if (!txt) return alert('Paste M-Pesa confirmation messages first.');
       let matched = 0;
-
-      lines.forEach(line => {
-        const codeMatch = line.match(/\b([A-Z0-9]{10})\b/);
+      txt.split(/\n+/).filter(Boolean).forEach(line => {
+        const code = (line.match(/\b([A-Z0-9]{10})\b/) || [])[1] || '';
         const amtMatch = line.match(/Ksh\s*([\d,]+(?:\.\d{1,2})?)/i);
-        const phoneMatch = line.match(/(?:\+?254|0)(7\d{8}|1\d{8})/);
-        const code = codeMatch ? codeMatch[1] : '';
         const amt = amtMatch ? parseFloat(amtMatch[1].replace(/,/g, '')) : 0;
+        const phoneMatch = line.match(/(?:\+?254|0)(7\d{8}|1\d{8})/);
         const phone = phoneMatch ? normPhone(phoneMatch[0]) : '';
-        const upperLine = line.toUpperCase();
-
-        const found = state.members.find(m => {
-          if (phone && normPhone(m.phone) === phone) return true;
-          const parts = m.name.toUpperCase().split(/\s+/).filter(w => w.length > 2);
-          return parts.length >= 2 && parts.every(w => upperLine.includes(w));
-        });
-
-        if (found && amt >= state.contribAmount) {
-          if (!meetingDraft[found.id]) meetingDraft[found.id] = { paid: true, fine: 0, code, smsSent: false };
-          else { meetingDraft[found.id].paid = true; meetingDraft[found.id].code = code; }
+        const upper = line.toUpperCase();
+        const found = state.members.find(m => (phone && normPhone(m.phone) === phone) || (m.name.toUpperCase().split(/\s+/).filter(w => w.length > 2).every(w => upper.includes(w))));
+        if (found && amt > 0) {
+          meetingDraft[found.id] = { paid: true, amount: amt, fine: 0, code };
           matched++;
         }
       });
-
-      document.getElementById('matchLog').textContent = `✅ Matched ${matched} member(s) from pasted M-Pesa SMS messages!`;
+      document.getElementById('matchLog').textContent = `✅ Auto-matched ${matched} member(s) with exact paid amounts!`;
       renderMeetingTable();
     }
 
     function saveMeeting() {
-      if (!isLicensed()) return alert('Your 1st Month trial has ended. Please activate KES 400 license or claim Referral Free Month.');
+      if (!isLicensed()) return alert('Your 1st Month trial has ended. Activate KES 400 or claim Referral Free Month.');
       if (!state.members.length) return alert('Add members first.');
       let todayCollected = 0;
 
       state.members.forEach(m => {
-        const d = meetingDraft[m.id] || { paid: false, fine: 0, code: '' };
-        if (d.paid) {
-          m.totalSaved = Number(m.totalSaved) + Number(state.contribAmount);
+        const d = meetingDraft[m.id] || { paid: false, amount: 0, fine: 0, code: '' };
+        const amt = Number(d.amount) || 0;
+        if (amt > 0) {
+          m.totalSaved = Number(m.totalSaved) + amt;
           m.meetingsPaid = Number(m.meetingsPaid) + 1;
-          todayCollected += Number(state.contribAmount);
-        } else {
+          todayCollected += amt;
+          if (state.contribMode === 'fixed' && amt < state.contribAmount) {
+            m.arrears = Number(m.arrears) + (state.contribAmount - amt);
+          }
+        } else if (state.contribMode === 'fixed') {
           m.arrears = Number(m.arrears) + Number(state.contribAmount);
         }
         if (d.fine > 0) todayCollected += Number(d.fine);
         if (d.code) m.lastMpesaCode = d.code;
-        m.paidLastMeeting = !!d.paid;
+        m.paidLastAmount = amt;
         m.smsSent = false;
       });
 
@@ -534,42 +562,31 @@
       state.totalPot += todayCollected;
       meetingDraft = {};
       persist();
-      alert(`Meeting #${state.meetingsHeld} saved! Collected today: KES ${todayCollected.toLocaleString()}. New Total Pot: KES ${state.totalPot.toLocaleString()}.`);
+      alert(`Meeting #${state.meetingsHeld} saved! Collected: KES ${todayCollected.toLocaleString()}. Total Pot: KES ${state.totalPot.toLocaleString()}.`);
       switchTab('sms');
     }
 
-    // 20-SMS BATCH ENGINE (APK NATIVE + WEB FALLBACK)
     function buildSmsText(m) {
       const perf = state.meetingsHeld ? Math.round((m.meetingsPaid / state.meetingsHeld) * 100) : 100;
       const first = m.name.split(' ')[0];
-      const paidTxt = m.paidLastMeeting ? state.contribAmount : 0;
-      return `${state.chamaName.slice(0,14)} Wk${state.meetingsHeld}: Hi ${first}, Paid ${paidTxt}. Total:${m.totalSaved} (${perf}%). Arrears:${m.arrears}. Loan:${m.loanBalance||0}. Pot:${state.totalPot}.`.slice(0, 160);
+      return `${state.chamaName.slice(0,14)} Mtg#${state.meetingsHeld}: Hi ${first}, Paid ${m.paidLastAmount||0}. Total:${m.totalSaved} (${perf}%). Arrears:${m.arrears}. Loan:${m.loanBalance||0}. Pot:${state.totalPot}.`.slice(0, 160);
     }
 
     function renderBatches() {
       const box = document.getElementById('batchesContainer');
-      const smsMembers = state.members;
-      if (!smsMembers.length) { box.innerHTML = '<p style="color:var(--muted);">No members added yet.</p>'; return; }
-
-      const batchSize = 20;
+      if (!state.members.length) { box.innerHTML = '<p style="color:var(--muted);">No members yet.</p>'; return; }
       let html = '';
-      for (let i = 0; i < smsMembers.length; i += batchSize) {
-        const batchNum = (i / batchSize) + 1;
-        const slice = smsMembers.slice(i, i + batchSize);
+      for (let i = 0; i < state.members.length; i += 20) {
+        const bNum = (i / 20) + 1;
+        const slice = state.members.slice(i, i + 20);
         const sentCount = slice.filter(m => m.smsSent).length;
         html += `<div class="batch-box">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <div>
-              <strong>Batch ${batchNum} (Members ${i + 1}–${i + slice.length})</strong>
-              <div style="font-size:0.78rem;color:var(--muted);">Progress: ${sentCount} / ${slice.length} sent</div>
-            </div>
-            <button class="btn btn-gold btn-sm" onclick="sendBatch(${i}, ${i + slice.length})">🚀 Send Batch ${batchNum} (${slice.length - sentCount} pending)</button>
+            <div><strong>Batch ${bNum} (Members ${i+1}–${i+slice.length})</strong><div style="font-size:0.78rem;color:var(--muted);">Sent: ${sentCount}/${slice.length}</div></div>
+            <button class="btn btn-gold btn-sm" onclick="sendBatch(${i}, ${i + slice.length})">🚀 Send Batch ${bNum}</button>
           </div>
           <div style="margin-top:8px;max-height:150px;overflow-y:auto;font-size:0.78rem;">
-            ${slice.map(m => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.08);">
-              <span>${esc(m.name)} (${esc(m.phone)})</span>
-              <span>${m.smsSent ? '<strong style="color:#10b981;">Sent ✓</strong>' : `<button class="btn btn-dark btn-sm" onclick="sendOneBrowser('${m.id}')">SMS</button>`}</span>
-            </div>`).join('')}
+            ${slice.map(m => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.08);"><span>${esc(m.name)} (${esc(m.phone)})</span><span>${m.smsSent ? '<strong style="color:#10b981;">Sent ✓</strong>' : `<button class="btn btn-dark btn-sm" onclick="sendOneBrowser('${m.id}')">SMS</button>`}</span></div>`).join('')}
           </div>
         </div>`;
       }
@@ -577,272 +594,172 @@
     }
 
     async function sendBatch(start, end) {
-      if (!isLicensed()) return alert('License expired. Renew for KES 400 in License tab.');
+      if (!isLicensed()) return alert('License expired. Renew for KES 400.');
       const slice = state.members.slice(start, end).filter(m => !m.smsSent);
-      if (!slice.length) return alert('All messages in this batch are already marked sent!');
-
-      const nativePlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CoinVaultSms;
+      if (!slice.length) return alert('Batch already completed!');
+      const plugin = window.Capacitor?.Plugins?.CoinVaultSms;
       const simIndex = Number(document.getElementById('simSlot').value) || 0;
-
-      if (nativePlugin) {
+      if (plugin) {
         for (const m of slice) {
           try {
-            await nativePlugin.sendSms({ phone: '+' + normPhone(m.phone), message: buildSmsText(m), simIndex });
-            m.smsSent = true;
-            persist();
-            await new Promise(r => setTimeout(r, 2500)); // Safe 2.5s delay
-          } catch (e) {
-            console.error('Failed for', m.name, e);
-          }
+            await plugin.sendSms({ phone: '+' + normPhone(m.phone), message: buildSmsText(m), simIndex });
+            m.smsSent = true; persist();
+            await new Promise(r => setTimeout(r, 2500));
+          } catch (e) { console.error(e); }
         }
         alert('Batch finished!');
       } else {
-        alert('You are currently using the Web Browser version. Opening SMS one-by-one mode (install the CoinVault APK on Android for 1-tap automated 20-SMS batches!).');
+        alert('Web browser mode: opening first pending SMS. Install CoinVault APK on Android for 1-tap 20-SMS batches!');
         sendOneBrowser(slice[0].id);
       }
     }
 
     function sendOneBrowser(id) {
-      const m = state.members.find(x => x.id === id);
-      if (!m) return;
-      const msg = buildSmsText(m);
-      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      window.location.href = `sms:+${normPhone(m.phone)}${isIOS ? '&' : '?'}body=${encodeURIComponent(msg)}`;
-      m.smsSent = true;
-      persist();
+      const m = state.members.find(x => x.id === id); if (!m) return;
+      const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+      window.location.href = `sms:+${normPhone(m.phone)}${sep}body=${encodeURIComponent(buildSmsText(m))}`;
+      m.smsSent = true; persist();
     }
 
     function copyWhatsAppGroupReport() {
-      let text = `🏦 *${state.chamaName.toUpperCase()} — Meeting #${state.meetingsHeld}*\n💰 *Total Chama Pot: KES ${state.totalPot.toLocaleString()}*\n\n*Member Performance:*\n`;
+      let text = `🏦 *${state.chamaName.toUpperCase()} — Meeting #${state.meetingsHeld}*\n💰 *Total Pot: KES ${state.totalPot.toLocaleString()}*\n`;
+      if (state.paybill) text += `📲 *Pay via:* ${state.paybill}\n`;
+      text += `\n*Member Performance:*\n`;
       state.members.forEach((m, i) => {
         const perf = state.meetingsHeld ? Math.round((m.meetingsPaid / state.meetingsHeld) * 100) : 100;
         text += `${i + 1}. ${m.name} — KES ${Number(m.totalSaved).toLocaleString()} (${perf}% | Arrears: ${m.arrears})\n`;
       });
-      navigator.clipboard.writeText(text).then(() => alert('WhatsApp group report copied! Paste in your Chama group.'));
+      navigator.clipboard.writeText(text).then(() => alert('WhatsApp report copied!'));
     }
 
-    // MEMBERS & KYC
     function saveMember() {
-      const name = document.getElementById('mName').value.trim();
-      const phone = document.getElementById('mPhone').value.trim();
-      if (!name || !phone) return alert('Full Name and Phone Number are required.');
+      const name = document.getElementById('mName').value.trim(), phone = document.getElementById('mPhone').value.trim();
+      if (!name || !phone) return alert('Name and Phone required.');
       const id = document.getElementById('editId').value || 'm_' + Date.now() + Math.random().toString(36).slice(2, 6);
       const obj = {
-        id, name, phone,
-        idNumber: document.getElementById('mIdNum').value.trim(),
+        id, name, phone, idNumber: document.getElementById('mIdNum').value.trim(),
         kraPin: document.getElementById('mKra').value.trim().toUpperCase(),
         address: document.getElementById('mAddress').value.trim(),
         nokName: document.getElementById('mNokName').value.trim(),
         nokPhone: document.getElementById('mNokPhone').value.trim(),
-        role: document.getElementById('mRole').value,
-        channel: document.getElementById('mChan').value,
+        role: document.getElementById('mRole').value, channel: document.getElementById('mChan').value,
         totalSaved: Number(document.getElementById('mSaved').value) || 0,
         meetingsPaid: Number(document.getElementById('mPaidCount').value) || 0,
         arrears: Number(document.getElementById('mArrears').value) || 0,
         loanBalance: 0, lastMpesaCode: '', smsSent: false
       };
       const idx = state.members.findIndex(x => x.id === id);
-      if (idx >= 0) {
-        obj.loanBalance = state.members[idx].loanBalance || 0;
-        state.members[idx] = obj;
-      } else {
-        state.members.push(obj);
-        state.totalPot += obj.totalSaved;
-      }
-      clearMemberForm();
-      persist();
+      if (idx >= 0) { obj.loanBalance = state.members[idx].loanBalance || 0; state.members[idx] = obj; }
+      else { state.members.push(obj); state.totalPot += obj.totalSaved; }
+      clearMemberForm(); persist();
     }
-
     function editMember(id) {
-      const m = state.members.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById('editId').value = m.id;
-      document.getElementById('mName').value = m.name;
-      document.getElementById('mPhone').value = m.phone;
-      document.getElementById('mIdNum').value = m.idNumber || '';
-      document.getElementById('mKra').value = m.kraPin || '';
-      document.getElementById('mAddress').value = m.address || '';
-      document.getElementById('mNokName').value = m.nokName || '';
-      document.getElementById('mNokPhone').value = m.nokPhone || '';
-      document.getElementById('mRole').value = m.role || 'Member';
-      document.getElementById('mChan').value = m.channel || 'SMS';
-      document.getElementById('mSaved').value = m.totalSaved;
-      document.getElementById('mPaidCount').value = m.meetingsPaid;
+      const m = state.members.find(x => x.id === id); if (!m) return;
+      document.getElementById('editId').value = m.id; document.getElementById('mName').value = m.name;
+      document.getElementById('mPhone').value = m.phone; document.getElementById('mIdNum').value = m.idNumber || '';
+      document.getElementById('mKra').value = m.kraPin || ''; document.getElementById('mAddress').value = m.address || '';
+      document.getElementById('mNokName').value = m.nokName || ''; document.getElementById('mNokPhone').value = m.nokPhone || '';
+      document.getElementById('mRole').value = m.role || 'Member'; document.getElementById('mChan').value = m.channel || 'SMS';
+      document.getElementById('mSaved').value = m.totalSaved; document.getElementById('mPaidCount').value = m.meetingsPaid;
       document.getElementById('mArrears').value = m.arrears;
     }
-
-    function deleteMember(id) {
-      if (!confirm('Remove this member?')) return;
-      state.members = state.members.filter(m => m.id !== id);
-      persist();
-    }
-
+    function deleteMember(id) { if (confirm('Remove member?')) { state.members = state.members.filter(m => m.id !== id); persist(); } }
     function clearMemberForm() {
       ['editId','mName','mPhone','mIdNum','mKra','mAddress','mNokName','mNokPhone'].forEach(i => document.getElementById(i).value = '');
       ['mSaved','mPaidCount','mArrears'].forEach(i => document.getElementById(i).value = '0');
     }
-
     function renderMembersTable() {
-      const tb = document.getElementById('membersTbody');
-      tb.innerHTML = state.members.map(m => {
+      document.getElementById('membersTbody').innerHTML = state.members.map(m => {
         const perf = state.meetingsHeld ? Math.round((m.meetingsPaid / state.meetingsHeld) * 100) : 100;
         return `<tr>
           <td><strong>${esc(m.name)}</strong><br><small style="color:var(--gold);">${esc(m.role)} • ${esc(m.channel)}</small></td>
           <td>${esc(m.phone)}</td>
-          <td>ID: ${esc(m.idNumber || '-')}<br>KRA: ${esc(m.kraPin || '-')}</td>
-          <td>${esc(m.address || '-')}<br><small>NOK: ${esc(m.nokName || '-')} (${esc(m.nokPhone || '-')})</small></td>
-          <td><strong>KES ${Number(m.totalSaved).toLocaleString()}</strong> (${perf}%)<br><small>Loan: ${m.loanBalance || 0}</small></td>
-          <td>
-            <button class="btn btn-dark btn-sm" onclick="editMember('${m.id}')">Edit</button>
-            <button class="btn btn-red btn-sm" onclick="deleteMember('${m.id}')">Del</button>
-          </td>
+          <td>ID: ${esc(m.idNumber||'-')}<br>KRA: ${esc(m.kraPin||'-')}</td>
+          <td>${esc(m.address||'-')}<br><small>NOK: ${esc(m.nokName||'-')} (${esc(m.nokPhone||'-')})</small></td>
+          <td><strong>KES ${Number(m.totalSaved).toLocaleString()}</strong> (${perf}%)<br><small>Loan: ${m.loanBalance||0}</small></td>
+          <td><button class="btn btn-dark btn-sm" onclick="editMember('${m.id}')">Edit</button> <button class="btn btn-red btn-sm" onclick="deleteMember('${m.id}')">Del</button></td>
         </tr>`;
       }).join('');
     }
 
-    // CSV UPLOAD & DOWNLOAD
     function csvEsc(v) { return `"${String(v ?? '').replace(/"/g, '""')}"`; }
     function downloadCSV() {
-      const headers = ['Name','Phone','NationalID','KRAPin','Address','NextOfKinName','NextOfKinPhone','Role','Channel','TotalSaved','MeetingsPaid','Arrears','LoanBalance','LastMpesaCode'];
-      const rows = [headers.join(',')].concat(state.members.map(m => [
-        m.name, m.phone, m.idNumber, m.kraPin, m.address, m.nokName, m.nokPhone, m.role, m.channel, m.totalSaved, m.meetingsPaid, m.arrears, m.loanBalance||0, m.lastMpesaCode||''
-      ].map(csvEsc).join(',')));
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
-      a.download = `${state.chamaName.replace(/\s+/g,'_')}_CoinVault.csv`;
-      a.click();
+      const h = ['Name','Phone','NationalID','KRAPin','Address','NextOfKinName','NextOfKinPhone','Role','Channel','TotalSaved','MeetingsPaid','Arrears','LoanBalance','LastMpesaCode'];
+      const r = [h.join(',')].concat(state.members.map(m => [m.name,m.phone,m.idNumber,m.kraPin,m.address,m.nokName,m.nokPhone,m.role,m.channel,m.totalSaved,m.meetingsPaid,m.arrears,m.loanBalance||0,m.lastMpesaCode||''].map(csvEsc).join(',')));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.join('\n')], {type:'text/csv'}));
+      a.download = `${state.chamaName.replace(/\s+/g,'_')}_CoinVault.csv`; a.click();
     }
     function downloadSampleCSV() {
-      const sample = `Name,Phone,NationalID,KRAPin,Address,NextOfKinName,NextOfKinPhone,Role,Channel,TotalSaved,MeetingsPaid,Arrears,LoanBalance\n"Mary Wanjiku","0712345678","31223344","A012345678Z","Ruaka, Kiambu","John Kamau","0722111222","Member","SMS",10000,10,0,0`;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' }));
-      a.download = 'CoinVault_Sample_Import.csv';
-      a.click();
+      const s = `Name,Phone,NationalID,KRAPin,Address,NextOfKinName,NextOfKinPhone,Role,Channel,TotalSaved,MeetingsPaid,Arrears,LoanBalance\n"Mary Wanjiku","0712345678","31223344","A012345678Z","Ruaka, Kiambu","John Kamau","0722111222","Member","SMS",5000,10,0,0`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type:'text/csv'})); a.download = 'CoinVault_Sample.csv'; a.click();
     }
-    function parseCSVLine(line) {
-      const res = []; let cur = ''; let inQ = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"' && line[i+1] === '"') { cur += '"'; i++; }
-        else if (ch === '"') inQ = !inQ;
-        else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
-        else cur += ch;
-      }
-      res.push(cur.trim());
-      return res;
+    function parseCSVLine(l) {
+      const res=[]; let c='', q=false;
+      for (let i=0;i<l.length;i++){const ch=l[i]; if(ch==='"'&&l[i+1]==='"'){c+='"';i++;}else if(ch==='"')q=!q;else if(ch===','&&!q){res.push(c.trim());c='';}else c+=ch;}
+      res.push(c.trim()); return res;
     }
     function uploadCSV(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const lines = ev.target.result.split(/\r?\n/).filter(Boolean);
-        let added = 0;
-        for (let i = 1; i < lines.length; i++) {
-          const cols = parseCSVLine(lines[i]);
-          if (!cols[0] || !cols[1]) continue;
-          const saved = Number(cols[9]) || 0;
-          state.members.push({
-            id: 'm_' + Date.now() + i,
-            name: cols[0], phone: cols[1], idNumber: cols[2]||'', kraPin: cols[3]||'',
-            address: cols[4]||'', nokName: cols[5]||'', nokPhone: cols[6]||'',
-            role: cols[7]||'Member', channel: cols[8]||'SMS',
-            totalSaved: saved, meetingsPaid: Number(cols[10])||0,
-            arrears: Number(cols[11])||0, loanBalance: Number(cols[12])||0, lastMpesaCode: cols[13]||'', smsSent: false
-          });
-          state.totalPot += saved;
-          added++;
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const lines = ev.target.result.split(/\r?\n/).filter(Boolean); let added = 0;
+        for (let i=1; i<lines.length; i++) {
+          const c = parseCSVLine(lines[i]); if (!c[0]||!c[1]) continue;
+          const saved = Number(c[9])||0;
+          state.members.push({ id:'m_'+Date.now()+i, name:c[0], phone:c[1], idNumber:c[2]||'', kraPin:c[3]||'', address:c[4]||'', nokName:c[5]||'', nokPhone:c[6]||'', role:c[7]||'Member', channel:c[8]||'SMS', totalSaved:saved, meetingsPaid:Number(c[10])||0, arrears:Number(c[11])||0, loanBalance:Number(c[12])||0, lastMpesaCode:c[13]||'', smsSent:false });
+          state.totalPot += saved; added++;
         }
-        persist();
-        alert(`Imported ${added} members from CSV!`);
+        persist(); alert(`Imported ${added} members!`);
       };
-      reader.readAsText(file);
+      r.readAsText(f);
     }
-
     function exportJSON() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-      a.download = 'CoinVault_Backup.json';
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)], {type:'application/json'}));
+      a.download = 'CoinVault_Backup.json'; a.click();
     }
     function importJSON(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => { state = JSON.parse(ev.target.result); persist(); alert('Backup restored!'); };
-      r.readAsText(file);
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = ev => { state = JSON.parse(ev.target.result); persist(); alert('Restored!'); }; r.readAsText(f);
     }
 
-    // LOANS, SETTINGS & GAWIO
     function renderSelects() {
-      document.getElementById('setChamaName').value = state.chamaName;
-      document.getElementById('setContrib').value = state.contribAmount;
-      document.getElementById('setFine').value = state.defaultFine;
       const opts = state.members.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('');
       document.getElementById('loanMember').innerHTML = opts;
       document.getElementById('setNextTurn').innerHTML = opts;
       if (state.nextTurnId) document.getElementById('setNextTurn').value = state.nextTurnId;
     }
-    function saveSettings() {
-      state.chamaName = document.getElementById('setChamaName').value.trim() || 'CoinVault Chama';
-      state.contribAmount = Number(document.getElementById('setContrib').value) || 1000;
-      state.defaultFine = Number(document.getElementById('setFine').value) || 100;
-      state.nextTurnId = document.getElementById('setNextTurn').value;
-      persist(); alert('Settings saved!');
-    }
+    function saveTurn() { state.nextTurnId = document.getElementById('setNextTurn').value; persist(); alert('Payout turn saved!'); }
     function processLoan(isIssue) {
-      const id = document.getElementById('loanMember').value;
-      const amt = Number(document.getElementById('loanAmt').value) || 0;
-      const rate = Number(document.getElementById('loanInt').value) || 0;
-      const m = state.members.find(x => x.id === id);
-      if (!m || amt <= 0) return alert('Select member and valid amount.');
-      if (isIssue) {
-        const totalDue = Math.round(amt + (amt * rate / 100));
-        m.loanBalance = (m.loanBalance || 0) + totalDue;
-        state.totalPot -= amt;
-      } else {
-        m.loanBalance = Math.max(0, (m.loanBalance || 0) - amt);
-        state.totalPot += amt;
-      }
+      const id = document.getElementById('loanMember').value, amt = Number(document.getElementById('loanAmt').value)||0, rate = Number(document.getElementById('loanInt').value)||0;
+      const m = state.members.find(x => x.id === id); if (!m || amt <= 0) return alert('Select member and amount.');
+      if (isIssue) { m.loanBalance = (m.loanBalance||0) + Math.round(amt + amt*rate/100); state.totalPot -= amt; }
+      else { m.loanBalance = Math.max(0, (m.loanBalance||0) - amt); state.totalPot += amt; }
       persist();
     }
     function calcGawio() {
-      const profit = Number(document.getElementById('gawioProfit').value) || 0;
-      const totalAllSaved = state.members.reduce((a, m) => a + Number(m.totalSaved), 0);
-      if (!totalAllSaved) return alert('No member savings yet.');
-      document.getElementById('gawioResult').innerHTML = state.members.map(m => {
-        const share = Math.round((m.totalSaved / totalAllSaved) * profit);
-        return `<div>• <strong>${esc(m.name)}</strong>: Gawio = <strong style="color:var(--gold);">KES ${share.toLocaleString()}</strong></div>`;
-      }).join('');
+      const profit = Number(document.getElementById('gawioProfit').value)||0;
+      const tot = state.members.reduce((a, m) => a + Number(m.totalSaved), 0);
+      if (!tot) return alert('No savings yet.');
+      document.getElementById('gawioResult').innerHTML = state.members.map(m => `<div>• <strong>${esc(m.name)}</strong>: Gawio = <strong style="color:var(--gold);">KES ${Math.round((m.totalSaved/tot)*profit).toLocaleString()}</strong></div>`).join('');
     }
 
-    // LICENSE & ONE-TIME REFERRAL PROMO VERIFIER
     function hashCode(str) {
       let h = 2166136261;
-      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-      return (h >>> 0).toString(36).toUpperCase().slice(0, 6);
+      for (let i=0;i<str.length;i++){h^=str.charCodeAt(i); h=Math.imul(h,16777619);}
+      return (h>>>0).toString(36).toUpperCase().slice(0,6);
     }
     function applyUnlockKey() {
       const code = document.getElementById('unlockInput').value.trim().toUpperCase();
-      if (state.usedKeys.includes(code)) return alert('This key was already used!');
-      const mTag = new Date().toISOString().slice(0, 7); // YYYY-MM
-      const expected = 'CV-' + hashCode('COINTECH-' + mTag);
-      if (code === expected) {
-        state.paidUntil = Math.max(Date.now(), state.paidUntil) + 30 * 86400000;
-        state.usedKeys.push(code);
-        persist();
-        alert('🎉 Activated 30 more days! Thank you for using CoinVault.');
-      } else {
-        alert('Invalid key. Send KES 400 to M-Pesa 0745453169 & WhatsApp us for this month’s unlock key.');
-      }
+      if (state.usedKeys.includes(code)) return alert('Key already used!');
+      const expected = 'CV-' + hashCode('COINTECH-' + new Date().toISOString().slice(0,7));
+      if (code === expected) { state.paidUntil = Math.max(Date.now(), state.paidUntil) + 30*86400000; state.usedKeys.push(code); persist(); alert('🎉 Activated 30 days!'); }
+      else alert('Invalid key. Send KES 400 to 0745453169 & WhatsApp us.');
     }
     function claimReferral() {
-      if (state.referralClaimed) return alert('One-time referral promo already used by this Chama.');
-      const refName = document.getElementById('refName').value.trim();
-      const code = document.getElementById('refCode').value.trim().toUpperCase();
-      const expected = 'REF-' + hashCode('COINTECH-REF-1');
-      if (!refName || code !== expected) return alert('Enter valid referral details & code from Coin Tech (0745453169).');
-      state.referralClaimed = true;
-      state.paidUntil = Math.max(Date.now(), state.paidUntil) + 30 * 86400000;
-      persist();
+      if (state.referralClaimed) return alert('One-time referral promo already used.');
+      const refName = document.getElementById('refName').value.trim(), code = document.getElementById('refCode').value.trim().toUpperCase();
+      if (!refName || code !== 'REF-' + hashCode('COINTECH-REF-1')) return alert('Enter valid referral details & code from 0745453169.');
+      state.referralClaimed = true; state.paidUntil = Math.max(Date.now(), state.paidUntil) + 30*86400000; persist();
       alert('🎁 One-Time Referral Promo Applied! 30 FREE days added!');
     }
   </script>
