@@ -1,0 +1,12 @@
+{
+  "name": "coinvault",
+  "version": "1.0.0",
+  "description": "CoinVault Smart Chama & 20-Batch SMS App - Powered by Coin Tech",
+  "dependencies": {
+    "@capacitor/core": "6.2.0",
+    "@capacitor/android": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0"
+  }
+}

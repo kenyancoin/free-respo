@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinVault — Smart Chama Manager & 20-Batch SMS App | Powered by Coin Tech</title>
+  <meta name="description" content="CoinVault by Coin Tech: Kenya's #1 Chama & Table Banking app. M-Pesa SMS auto-matching, 20-batch offline SMS alerts, KYC registry, CSV upload/download & Gawio calculator. 1st Month FREE, then KES 400/mo." />
+  <meta name="keywords" content="CoinVault, Coin Tech, Chama app Kenya, Table banking app, M-Pesa chama tracker, bulk SMS chama APK, Kenyan investment group software" />
+  <meta name="author" content="Coin Tech (Enock Bogonko)" />
+
+  <!-- Google Search Favicon (Must be multiple of 48px: 48, 96, 192, 512) -->
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/logo-512.png" />
+
+  <!-- Open Graph / WhatsApp / Social & Google Preview App Photo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CoinVault — Kenya's Smart Chama & 20-Batch SMS App" />
+  <meta property="og:description" content="1st Month FREE! Auto-match M-Pesa messages, send 20-SMS batches from your Chama SIM, track IDs/KRA PINs & calculate Gawio. Powered by Coin Tech." />
+  <meta property="og:image" content="assets/app-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/app-banner.png" />
+
+  <!-- Google Structured Data (Helps Google display your Logo & App Card in Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CoinVault",
+    "operatingSystem": "ANDROID, WEB",
+    "applicationCategory": "FinanceApplication",
+    "description": "Smart Kenyan Chama savings, M-Pesa auto-matching, loan & Gawio calculator, and 20-batch SMS notification APK. Powered by Coin Tech.",
+    "image": "assets/app-banner.png",
+    "logo": "assets/logo-512.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "400",
+      "priceCurrency": "KES",
+      "description": "First Month Free, then KES 400 per month. One-time Free Month referral promo per Chama."
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Coin Tech",
+      "email": "enockbogonko43@gmail.com",
+      "telephone": "+254745453169"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #071318;
+      --surface: #0d2129;
+      --card: #112a34;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7, 19, 24, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-text strong { font-size: 1.25rem; letter-spacing: 0.5px; display: block; line-height: 1.1; }
+    .brand-text span { font-size: 0.72rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: 0.2s; }
+    .nav-links a:hover { color: var(--emerald); }
+
+    /* Decorated 3D Gradient Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      cursor: pointer; border: none; font-size: 0.95rem; transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(16,185,129,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(16,185,129,0.5); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #071318;
+      box-shadow: 0 8px 24px rgba(245,158,11,0.35), inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(245,158,11,0.5); }
+    .btn-outline {
+      background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+    /* Hero Slideshow Background */
+    .hero {
+      position: relative; min-height: 88vh; display: flex; align-items: center; padding: 60px 5%;
+      overflow: hidden;
+    }
+    .slideshow-bg { position: absolute; inset: 0; z-index: 0; }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; background-size: cover; background-position: center;
+      animation: slideShow 18s infinite; transform: scale(1.04);
+    }
+    .slide-1 {
+      background-image: linear-gradient(115deg, rgba(7,19,24,0.92) 35%, rgba(6,78,59,0.72)), url('assets/slide1.jpg');
+      animation-delay: 0s;
+    }
+    .slide-2 {
+      background-image: linear-gradient(115deg, rgba(7,19,24,0.92) 35%, rgba(120,53,15,0.68)), url('assets/slide2.jpg');
+      animation-delay: 6s;
+    }
+    .slide-3 {
+      background-image: linear-gradient(115deg, rgba(7,19,24,0.92) 35%, rgba(15,23,42,0.82)), url('assets/slide3.jpg');
+      animation-delay: 12s;
+    }
+    @keyframes slideShow {
+      0% { opacity: 0; transform: scale(1.08); }
+      8% { opacity: 1; }
+      33% { opacity: 1; transform: scale(1.0); }
+      41% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .hero-grid {
+      position: relative; z-index: 2; max-width: 1200px; margin: auto;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: rgba(245,158,11,0.16); color: var(--gold-light); border: 1px solid rgba(245,158,11,0.4);
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.12; margin-bottom: 18px; }
+    .hero h1 span { color: var(--emerald); }
+    .hero p { color: #cbd5e1; font-size: 1.08rem; max-width: 600px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.86rem; color: var(--muted); }
+
+    /* 3D Interactive Phone Showcase */
+    .phone-3d-wrap { perspective: 1200px; display: flex; justify-content: center; }
+    .phone-3d {
+      width: 300px; background: linear-gradient(160deg, #13323e, #09181f);
+      border: 2px solid rgba(16,185,129,0.45); border-radius: 32px; padding: 18px;
+      box-shadow: -20px 25px 60px rgba(0,0,0,0.65), 0 0 35px rgba(16,185,129,0.18);
+      transform: rotateY(-12deg) rotateX(6deg); transition: transform 0.5s ease;
+    }
+    .phone-3d:hover { transform: rotateY(0deg) rotateX(0deg) scale(1.02); }
+    .mock-stat {
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+      border-radius: 16px; padding: 14px; margin: 12px 0;
+    }
+    .mock-row {
+      display: flex; justify-content: space-between; font-size: 0.82rem;
+      padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+
+    /* Sections */
+    section { padding: 75px 5%; max-width: 1220px; margin: auto; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
+    .section-head p { color: var(--muted); }
+
+    /* 3D Explanation Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; perspective: 1000px; }
+    .card-3d {
+      background: linear-gradient(155deg, #122d38, #0b1c24);
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+      transform-style: preserve-3d;
+    }
+    .card-3d:hover {
+      transform: translateY(-8px) rotateX(4deg) rotateY(-3deg);
+      border-color: rgba(16,185,129,0.55);
+      box-shadow: 0 24px 45px rgba(0,0,0,0.55), 0 0 25px rgba(16,185,129,0.12);
+    }
+    .svg-3d-box {
+      width: 76px; height: 76px; border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16,185,129,0.22), rgba(245,158,11,0.12));
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; transform: translateZ(20px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+    .card-3d h3 { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+    .card-3d p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Mission & Kenya Financial Impact Banner */
+    .impact-box {
+      background: linear-gradient(135deg, #0b2924, #0d1f2d);
+      border: 1px solid rgba(16,185,129,0.35); border-radius: 24px; padding: 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center;
+    }
+    .impact-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .impact-stat {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+    }
+    .impact-stat strong { font-size: 1.5rem; color: var(--gold); display: block; }
+    .impact-stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Pricing & Referral Promo */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; align-items: stretch; }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, #16333d, #0f2027);
+      box-shadow: 0 0 40px rgba(245,158,11,0.16);
+    }
+    .price-tag { font-size: 2.3rem; font-weight: 800; margin: 12px 0; color: #fff; }
+    .price-tag small { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .feat-list { list-style: none; margin: 18px 0 26px; }
+    .feat-list li { padding: 7px 0; font-size: 0.93rem; color: #cbd5e1; }
+    .promo-banner {
+      margin-top: 28px; padding: 24px; border-radius: 18px;
+      background: linear-gradient(120deg, rgba(245,158,11,0.16), rgba(16,185,129,0.16));
+      border: 1px dashed var(--gold); text-align: center;
+    }
+
+    /* APK Download Box */
+    .apk-box {
+      background: linear-gradient(135deg, #102a36, #0a1820);
+      border: 1px solid rgba(16,185,129,0.4); border-radius: 24px; padding: 38px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center;
+    }
+    .steps-list { margin-top: 14px; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .steps-list li { margin-bottom: 6px; }
+
+    /* Policies Tabs */
+    .policy-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--emerald); color: #05130f; border-color: var(--emerald); }
+    .policy-panel {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; color: #cbd5e1; font-size: 0.94rem;
+    }
+    .policy-panel.active { display: block; }
+    .policy-panel h3 { color: var(--gold); margin-bottom: 10px; }
+    .policy-panel ul { padding-left: 20px; margin-top: 8px; }
+    .policy-panel li { margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      background: #040c10; border-top: 1px solid var(--border);
+      padding: 50px 5% 28px; margin-top: 40px;
+    }
+    .footer-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+    .footer-bottom { text-align: center; margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .impact-box, .apk-box { grid-template-columns: 1fr; }
+      .phone-3d { transform: none; width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="brand">
+      <!-- Custom CoinVault SVG Emblem -->
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="CoinVault Logo">
+        <defs>
+          <linearGradient id="cvGrad" x1="0" y1="0" x2="64" y2="64">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4L56 14V31C56 46 45.5 56.5 32 60C18.5 56.5 8 46 8 31V14L32 4Z" fill="#0d2930" stroke="url(#cvGrad)" stroke-width="4"/>
+        <circle cx="32" cy="32" r="13" fill="url(#cvGrad)"/>
+        <path d="M36 27C34.8 25.8 33 25.3 31 25.7C28.3 26.2 26.5 28.8 26.5 32C26.5 35.2 28.3 37.8 31 38.3C33 38.7 34.8 38.2 36 37" stroke="#071318" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <strong>CoinVault</strong>
+        <span>Powered by Coin Tech</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#impact">Mission &amp; Impact</a>
+      <a href="#pricing">Pricing &amp; Promo</a>
+      <a href="#download-apk">Download APK</a>
+      <a href="#policies">Policies</a>
+      <a href="app.html" class="btn btn-primary" style="padding:9px 18px;font-size:0.86rem;">Open Web App →</a>
+    </div>
+  </nav>
+
+  <!-- SLIDESHOW HERO -->
+  <header class="hero">
+    <div class="slideshow-bg">
+      <div class="slide slide-1"></div>
+      <div class="slide slide-2"></div>
+      <div class="slide slide-3"></div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="pill">🇰🇪 1st Month FREE • Then KES 400/Month • Referral Bonus!</div>
+        <h1>Manage Your Chama, <span>M-Pesa Records</span> &amp; 20-Batch SMS on Autopilot.</h1>
+        <p>
+          Built for Kenyan Chamas &amp; Table Banking groups. Auto-match M-Pesa confirmation SMS messages, track National ID, KRA PIN &amp; Next of Kin KYC safely offline, calculate member performance &amp; <em>Gawio</em>, and send individual savings updates in safe <strong>20-SMS batches</strong> directly from your Chama SIM.
+        </p>
+        <div class="hero-actions">
+          <a href="#download-apk" class="btn btn-gold">📲 Download CoinVault APK</a>
+          <a href="app.html" class="btn btn-primary">🚀 Launch Free 1st Month</a>
+          <a href="https://wa.me/254745453169?text=Hello%20Coin%20Tech,%20I%20want%20to%20register%20our%20Chama%20on%20CoinVault" class="btn btn-outline">💬 WhatsApp Support</a>
+        </div>
+        <div class="trust-strip">
+          <span>✅ 20-SMS Safe Batching</span>
+          <span>✅ CSV Upload &amp; Download</span>
+          <span>✅ Offline-First &amp; M-Pesa Auto-Match</span>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Phone Card -->
+      <div class="phone-3d-wrap">
+        <div class="phone-3d">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--gold);">
+            <strong>CoinVault v1.0</strong>
+            <span>● Powered by Coin Tech</span>
+          </div>
+          <div class="mock-stat">
+            <small style="color:var(--muted);">Tuesday Meeting #10 (50 Members)</small>
+            <div style="font-size:1.55rem;font-weight:800;color:#10b981;">KES 492,000</div>
+            <small>Collected Today: KES 50,000 • 20-SMS Batches Ready</small>
+          </div>
+          <div class="mock-row"><span>1. Mary Wanjiku</span><strong style="color:#10b981;">10,000 (100%) ✓</strong></div>
+          <div class="mock-row"><span>2. John Kamau</span><strong style="color:#10b981;">9,000 (90%) ✓</strong></div>
+          <div class="mock-row"><span>3. Peter Mwangi</span><strong style="color:#f59e0b;">7,000 (70%) • SMS</strong></div>
+          <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:#10b981;color:#05130f;text-align:center;padding:8px;border-radius:10px;font-weight:700;font-size:0.78rem;">Send Batch 1 (1–20)</div>
+            <div style="background:rgba(255,255,255,0.08);text-align:center;padding:8px;border-radius:10px;font-size:0.78rem;">Export CSV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOW IT WORKS (3D EXPLANATIONS) -->
+  <section id="how-it-works">
+    <div class="section-head">
+      <h2>How CoinVault Works (3D Visual Guide)</h2>
+      <p>Designed so any Chama Treasurer, Chairperson, or Secretary can run a 50+ member meeting in under 3 minutes.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card-3d">
+        <div class="svg-3d-box">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+            <polyline points="17 11 19 13 23 9"/>
+          </svg>
+        </div>
+        <h3>1. Upload CSV &amp; KYC Vault</h3>
+        <p>Import your existing members from Excel/CSV or add them manually with full Kenyan KYC: <strong>National ID, KRA PIN, Physical Address, &amp; Next of Kin</strong>—stored securely on your phone.</p>
+      </div>
+
+      <div class="card-3d">
+        <div class="svg-3d-box">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <h3>2. Auto-Match M-Pesa &amp; Calculate</h3>
+        <p>Paste your Tuesday M-Pesa confirmation SMS messages. CoinVault extracts names, phone numbers &amp; M-Pesa codes, updates <strong>Total Chama Savings</strong>, individual <strong>Performance %</strong>, loans &amp; <em>Gawio</em>.</p>
+      </div>
+
+      <div class="card-3d">
+        <div class="svg-3d-box">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3>3. Send in Safe 20-SMS Batches</h3>
+        <p>Using your normal Chama SIM SMS bundle (even for members on <em>Kabambe</em> phones without WhatsApp!), send personalized updates in neat batches of <strong>20 messages</strong> with pause/resume safety.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES & BENEFITS -->
+  <section id="advantages">
+    <div class="section-head">
+      <h2>Our Advantages &amp; Benefits of Being With Us</h2>
+      <p>Why Kenyan Chamas leave messy exercise books and expensive cloud portals for CoinVault.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card-3d">
+        <div class="svg-3d-box">⚡</div>
+        <h3>No Per-SMS API Markups</h3>
+        <p>Use your Chama SIM's regular Safaricom or Airtel SMS bundle (e.g., KES 30/week) instead of paying expensive Bulk SMS portal fees.</p>
+      </div>
+      <div class="card-3d">
+        <div class="svg-3d-box">🛡️</div>
+        <h3>Zero Data Leaks</h3>
+        <p>Member National IDs, KRA PINs, and addresses stay right on your Chama device—not exposed on third-party servers. Export CSV/JSON backups anytime.</p>
+      </div>
+      <div class="card-3d">
+        <div class="svg-3d-box">📊</div>
+        <h3>100% Member Trust</h3>
+        <p>Every Tuesday, each member receives their exact contribution, cumulative total, performance %, and total Chama pot—ending suspicion forever.</p>
+      </div>
+      <div class="card-3d">
+        <div class="svg-3d-box">💰</div>
+        <h3>Built-in Loans &amp; Gawio</h3>
+        <p>Issue table-banking loans, calculate interest automatically, track merry-go-round payout turns, and compute fair year-end dividends in one tap.</p>
+      </div>
+      <div class="card-3d">
+        <div class="svg-3d-box">📥</div>
+        <h3>Instant CSV Migration</h3>
+        <p>Already using another Chama app or spreadsheet? Upload your CSV file and migrate 50+ members with opening balances in under 60 seconds.</p>
+      </div>
+      <div class="card-3d">
+        <div class="svg-3d-box">🤝</div>
+        <h3>Dedicated Kenyan Support</h3>
+        <p>Direct WhatsApp &amp; phone support on <strong>0745453169</strong> and email assistance via <strong>enockbogonko43@gmail.com</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & KENYA FINANCIAL IMPACT -->
+  <section id="impact">
+    <div class="impact-box">
+      <div>
+        <div class="pill">Our Mission &amp; Vision</div>
+        <h2 style="font-size:2rem;margin-bottom:14px;">Impacting Kenya's Financial Status From the Grassroots Up</h2>
+        <p style="color:#cbd5e1;margin-bottom:16px;">
+          <strong>Our Mission:</strong> To equip every Kenyan Chama, <em>merry-go-round</em>, family welfare, and investment club with transparent, bank-grade digital recordkeeping that costs less than a cup of tea per member.
+        </p>
+        <p style="color:#94a3b8;font-size:0.95rem;">
+          Millions of shillings circulate weekly in Kenyan Chamas, yet many groups collapse due to lost notebooks, missing M-Pesa records, and mistrust. By uniting <strong>offline reliability, <em>Kabambe</em>-friendly 20-batch SMS alerts, and strict KYC records</strong>, CoinVault helps Kenyan communities retain capital, grow creditworthiness for SACCO/bank financing, and build generational wealth together.
+        </p>
+      </div>
+      <div class="impact-stat-grid">
+        <div class="impact-stat">
+          <strong>KES 8 / mo</strong>
+          <span>Effective cost per member in a 50-person Chama</span>
+        </div>
+        <div class="impact-stat">
+          <strong>20 SMS</strong>
+          <span>Smart batching protects your Chama SIM &amp; Android OS</span>
+        </div>
+        <div class="impact-stat">
+          <strong>100%</strong>
+          <span>Works for both Smartphone &amp; Kabambe phone members</span>
+        </div>
+        <div class="impact-stat">
+          <strong>CSV + PDF</strong>
+          <span>Audit-ready records for SACCOs &amp; bank loans</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING & ONE-TIME REFERRAL PROMO -->
+  <section id="pricing">
+    <div class="section-head">
+      <h2>Simple Pricing &amp; Referral Promo</h2>
+      <p>Start completely free for your first 30 days. Pay only when your Chama loves the results.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <span class="pill">Month 1 Trial</span>
+          <h3>First Month Free</h3>
+          <div class="price-tag">KES 0 <small>/ first 30 days</small></div>
+          <ul class="feat-list">
+            <li>✔ Full access for up to unlimited members</li>
+            <li>✔ CSV Upload &amp; CSV Download</li>
+            <li>✔ M-Pesa SMS Auto-Matcher</li>
+            <li>✔ 20-Batch SMS Queue &amp; WhatsApp Reports</li>
+            <li>✔ Full KYC Fields (ID, KRA PIN, Address, Next of Kin)</li>
+          </ul>
+        </div>
+        <a href="app.html" class="btn btn-outline">Start Free Month Now</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <span class="pill" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">Most Popular • After Month 1</span>
+          <h3>Chama PRO License</h3>
+          <div class="price-tag">KES 400 <small>/ month</small></div>
+          <ul class="feat-list">
+            <li>✔ Everything in Month 1 + Priority Support</li>
+            <li>✔ Table Banking Loans &amp; Year-End <em>Gawio</em> Engine</li>
+            <li>✔ Official PDF Member &amp; Group Audit Statements</li>
+            <li>✔ Direct M-Pesa Payment: <strong>0745453169</strong></li>
+            <li>✔ Instant License Key via WhatsApp (<strong>0745453169</strong>)</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/254745453169?text=Hello%20Coin%20Tech,%20I%20have%20paid%20KES%20400%20for%20CoinVault%20PRO.%20Please%20send%20our%20Chama%20license%20key." class="btn btn-gold">Pay via M-Pesa (0745453169)</a>
+      </div>
+    </div>
+
+    <div class="promo-banner">
+      <h3 style="color:var(--gold);margin-bottom:6px;">🎁 ONE-TIME REFERRAL PROMO: GET 1 FREE MONTH!</h3>
+      <p style="color:#e2e8f0;max-width:760px;margin:auto;font-size:0.95rem;">
+        When a <strong>Chama Member or Chairperson refers another member or Chama</strong> that joins CoinVault, your Chama earns <strong>1 extra FREE month (worth KES 400)</strong>!
+        <br><small style="color:var(--muted);">*Strict Rule: This referral reward is a <strong>one-time-only promo per Chama</strong> (1 free referral month maximum per registered Chama group).</small>
+      </p>
+    </div>
+  </section>
+
+  <!-- SEPARATE APK DOWNLOAD SECTION -->
+  <section id="download-apk">
+    <div class="apk-box">
+      <div>
+        <div class="pill">Standalone Android Application</div>
+        <h2 style="font-size:2rem;margin-bottom:12px;">Download CoinVault APK for Your Chama Phone</h2>
+        <p style="color:#cbd5e1;margin-bottom:14px;">
+          Install CoinVault directly on your main Chama Android phone so it runs separately offline and sends automated <strong>20-SMS batches</strong> directly through your SIM card.
+        </p>
+        <div class="hero-actions" style="margin-bottom:10px;">
+          <a href="downloads/CoinVault-v1.0.apk" download class="btn btn-primary">⬇️ Download CoinVault.apk (v1.0)</a>
+          <a href="app.html" class="btn btn-outline">🌐 Open Web Version</a>
+        </div>
+        <small style="color:var(--muted);">*Host your compiled APK at <code>downloads/CoinVault-v1.0.apk</code> on Netlify.</small>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);padding:22px;border-radius:16px;border:1px solid var(--border);">
+        <strong style="color:var(--gold);">Quick 3-Step Install (Android):</strong>
+        <ol class="steps-list">
+          <li>Download <strong>CoinVault-v1.0.apk</strong> and tap Open → <em>Allow from this source</em>.</li>
+          <li>On Android 15/16: Go to <strong>App Info → ⋮ (top right) → Allow Restricted Settings</strong>.</li>
+          <li>Enable <strong>SMS Permission</strong> once so 20-batch SIM updates send smoothly!</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section id="policies">
+    <div class="section-head">
+      <h2>CoinVault Policies &amp; Compliance</h2>
+      <p>Transparent rules protecting your Chama's data, SMS lines, and billing.</p>
+    </div>
+
+    <div class="policy-tabs">
+      <button class="tab-btn active" onclick="openPolicy('privacy', this)">Privacy Policy (KYC &amp; Data)</button>
+      <button class="tab-btn" onclick="openPolicy('terms', this)">Terms, Billing &amp; Promo</button>
+      <button class="tab-btn" onclick="openPolicy('sms', this)">20-SMS &amp; Anti-Spam Policy</button>
+      <button class="tab-btn" onclick="openPolicy('backup', this)">Data Backup Policy</button>
+    </div>
+
+    <div id="pol-privacy" class="policy-panel active">
+      <h3>Privacy Policy (Kenyan Data Protection Compliance)</h3>
+      <p>CoinVault collects sensitive member Know-Your-Customer (KYC) details solely as entered by your Chama officials—including Full Name, Phone Number, National ID, KRA PIN, Physical Address, and Next of Kin.</p>
+      <ul>
+        <li><strong>Local-First Storage:</strong> All member KYC and financial records remain stored locally on the Chama's own phone/browser storage. Coin Tech does <strong>not</strong> sell, view, or harvest your member IDs or KRA PINs on external servers.</li>
+        <li><strong>Consent:</strong> Chama officials must inform members before recording their ID, KRA PIN, and Next of Kin inside CoinVault.</li>
+        <li><strong>Contact for Privacy Requests:</strong> Email <strong>enockbogonko43@gmail.com</strong> or WhatsApp <strong>0745453169</strong>.</li>
+      </ul>
+    </div>
+
+    <div id="pol-terms" class="policy-panel">
+      <h3>Terms of Service, Pricing &amp; Referral Promo</h3>
+      <ul>
+        <li><strong>Free Trial:</strong> Every new Chama receives the <strong>first 30 days completely free</strong>.</li>
+        <li><strong>Subscription:</strong> From Month 2 onward, the full PRO license is <strong>KES 400/month</strong> paid via M-Pesa to <strong>0745453169</strong>.</li>
+        <li><strong>One-Time Referral Promo:</strong> When a Chama member or Chairperson refers a verified new member/Chama, the referring Chama receives <strong>1 additional free month</strong>. This promo is strictly <strong>one time only per Chama</strong>.</li>
+        <li><strong>Financial Accuracy:</strong> CoinVault assists with calculations and statements; Chama officials remain responsible for verifying actual bank/M-Pesa balances before payouts.</li>
+      </ul>
+    </div>
+
+    <div id="pol-sms" class="policy-panel">
+      <h3>20-Batch SMS &amp; Anti-Spam Policy</h3>
+      <ul>
+        <li>CoinVault enforces a maximum of <strong>20 messages per send batch</strong> to comply with Android OS safety limits and protect your Chama SIM from carrier spam flags.</li>
+        <li>The app may only be used to send transactional meeting updates, savings totals, and loan reminders to consenting Chama members—never unsolicited commercial marketing.</li>
+        <li>Standard Safaricom/Airtel SIM SMS bundle charges apply directly on the user's phone.</li>
+      </ul>
+    </div>
+
+    <div id="pol-backup" class="policy-panel">
+      <h3>Data Backup &amp; Export Policy</h3>
+      <ul>
+        <li>Because CoinVault runs offline-first on your phone without forcing cloud storage fees, clearing browser/app data or losing the phone without a backup can erase local records.</li>
+        <li>Officials are strongly advised to tap <strong>Download CSV</strong> or <strong>Export JSON Backup</strong> after every Tuesday/weekly meeting and store a copy safely.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER & SUPPORT -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong style="font-size:1.2rem;color:#fff;">CoinVault</strong>
+        <div style="color:var(--gold);font-size:0.8rem;margin-bottom:10px;">Powered by Coin Tech</div>
+        <p style="color:var(--muted);font-size:0.88rem;">Smart Kenyan Chama records, M-Pesa auto-matching, KYC safety &amp; 20-batch SMS automation.</p>
+      </div>
+      <div>
+        <strong style="color:#fff;">Payments &amp; WhatsApp Support</strong>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">
+          M-Pesa Direct: <strong style="color:#10b981;">0745453169</strong><br>
+          WhatsApp: <a href="https://wa.me/254745453169" style="color:#10b981;text-decoration:none;">+254 745 453 169</a><br>
+          Email: <a href="mailto:enockbogonko43@gmail.com" style="color:#10b981;text-decoration:none;">enockbogonko43@gmail.com</a>
+        </p>
+      </div>
+      <div>
+        <strong style="color:#fff;">Quick Links</strong>
+        <p style="font-size:0.9rem;margin-top:8px;line-height:1.9;">
+          <a href="app.html" style="color:var(--muted);text-decoration:none;">Launch Web App</a><br>
+          <a href="#download-apk" style="color:var(--muted);text-decoration:none;">Download Android APK</a><br>
+          <a href="#policies" style="color:var(--muted);text-decoration:none;">Privacy &amp; Promo Policies</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 CoinVault • Powered by Coin Tech • Built for Kenya 🇰🇪
+    </div>
+  </footer>
+
+  <script>
+    function openPolicy(id, btn) {
+      document.querySelectorAll('.policy-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('pol-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "appId": "com.cointech.coinvault",
+  "appName": "CoinVault",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
