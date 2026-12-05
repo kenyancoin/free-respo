@@ -110,7 +110,7 @@
     <p style="color:#fbbf24;font-weight:700;letter-spacing:1.2px;font-size:0.92rem;">Powered by Coin Tech</p>
   </div>
 
-  <!-- CHAMA REGISTRATION MODAL -->
+  <!-- CHAMA REGISTRATION ONBOARDING MODAL -->
   <div id="regModal">
     <div class="reg-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -213,12 +213,18 @@
       <div class="panel">
         <h3>📲 20-SMS Batch Queue (Chama SIM Mode)</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
-          Automatically splits into <strong>batches of 20</strong> and stays under 160 characters per SMS.
+          Automatically splits into <strong>batches of 20</strong> and stays under 160 characters per SMS. Sends directly to each member's registered Safaricom/Airtel number.
         </p>
         <div class="form-grid" style="margin-bottom:12px;">
           <div><label>Select Chama SIM Slot (Android APK)</label><select id="simSlot"><option value="0">SIM 1 (Default)</option><option value="1">SIM 2</option></select></div>
           <div><label>Group Broadcast</label><button class="btn btn-green" style="width:100%;" onclick="copyWhatsAppGroupReport()">📋 Copy Full WhatsApp Report</button></div>
         </div>
+
+        <div class="form-grid" style="margin-bottom:14px;align-items:end;background:rgba(245,158,11,0.08);padding:12px;border-radius:12px;border:1px dashed rgba(245,158,11,0.35);">
+          <div><label>Test Safaricom / Airtel Number</label><input id="testSmsNum" placeholder="e.g. 0745453169" /></div>
+          <div><button class="btn btn-gold" style="width:100%;" onclick="sendTestSms()">🧪 Send 1 Test SMS Now</button></div>
+        </div>
+
         <div id="batchesContainer"></div>
       </div>
     </div>
@@ -593,23 +599,45 @@
       box.innerHTML = html;
     }
 
+    async function sendTestSms() {
+      const num = document.getElementById('testSmsNum').value.trim();
+      const norm = normPhone(num);
+      if (norm.length < 12) return alert('Enter a valid Kenyan Safaricom/Airtel number (e.g. 0745453169).');
+      const plugin = window.Capacitor?.Plugins?.CoinVaultSms;
+      const simIndex = Number(document.getElementById('simSlot').value) || 0;
+      const sample = `${state.chamaName.slice(0,14)} Test: CoinVault SIM SMS is working! Powered by Coin Tech.`;
+      if (!plugin) return alert('Automated SIM SMS only runs inside the Android APK. Install CoinVault APK on your phone to test.');
+      try {
+        await plugin.sendSms({ phone: '+' + norm, message: sample, simIndex });
+        alert('✅ Test SMS delivered by your SIM to ' + num + '!');
+      } catch (err) {
+        alert('❌ Could not send: ' + (err?.message || err));
+      }
+    }
+
     async function sendBatch(start, end) {
       if (!isLicensed()) return alert('License expired. Renew for KES 400.');
       const slice = state.members.slice(start, end).filter(m => !m.smsSent);
       if (!slice.length) return alert('Batch already completed!');
       const plugin = window.Capacitor?.Plugins?.CoinVaultSms;
       const simIndex = Number(document.getElementById('simSlot').value) || 0;
+
       if (plugin) {
+        let sent = 0, failed = 0;
         for (const m of slice) {
           try {
             await plugin.sendSms({ phone: '+' + normPhone(m.phone), message: buildSmsText(m), simIndex });
-            m.smsSent = true; persist();
+            m.smsSent = true; sent++; persist();
             await new Promise(r => setTimeout(r, 2500));
-          } catch (e) { console.error(e); }
+          } catch (e) {
+            failed++;
+            alert(`⚠️ Stopped at ${m.name} (${m.phone}): ${e?.message || e}`);
+            break;
+          }
         }
-        alert('Batch finished!');
+        alert(`Batch update: ${sent} SMS sent, ${failed} failed.`);
       } else {
-        alert('Web browser mode: opening first pending SMS. Install CoinVault APK on Android for 1-tap 20-SMS batches!');
+        alert('Web browser mode: opening first pending SMS. Use the Android APK for 1-tap 20-SMS batches!');
         sendOneBrowser(slice[0].id);
       }
     }
